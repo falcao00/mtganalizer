@@ -14,7 +14,7 @@ if not exist "%ISCC%" (
   pause & exit /b 1
 )
 set VER=%~1
-if "%VER%"=="" set VER=1.2.0
+if "%VER%"=="" set VER=1.3.0
 rem com certificado configurado (ver sign.bat), o Inno Setup assina o instalador e o desinstalador
 if exist sign.local.bat call sign.local.bat
 set SIGNARGS=
