@@ -46,6 +46,11 @@ const EN = {
   "Visão geral": "Overview", "Formatos": "Formats", "Decks": "Decks", "Oponentes": "Opponents",
   "Partidas": "Matches", "Limitado": "Limited", "Posso craftar esse deck?": "Can I craft this deck?",
   "Atualizar dados": "Refresh data", "Importar log…": "Import log…", "Alternar tema": "Toggle theme", "Idioma": "Language",
+  "Abrir junto com o MTG Arena": "Open with MTG Arena",
+  "Abre o MTGA Stats sozinho quando você abrir o MTG Arena": "Opens MTGA Stats automatically when you open MTG Arena",
+  "O MTGA Stats vai abrir junto com o MTG Arena": "MTGA Stats will open with MTG Arena",
+  "O MTGA Stats não vai mais abrir junto com o MTG Arena": "MTGA Stats will no longer open with MTG Arena",
+  "Não foi possível alterar: {e}": "Couldn't change it: {e}",
   "Lendo log…": "Reading log…", "Atualizado": "Up to date", "modo navegador": "browser mode", "Jogador": "Player",
   "{n} nova partida": "{n} new match", "{n} novas partidas": "{n} new matches",
   "{n} nova partida importada": "{n} new match imported", "{n} novas partidas importadas": "{n} new matches imported",
@@ -97,7 +102,8 @@ const EN = {
   "Resumo por formato": "Summary by format", "Resumo por evento": "Summary by event", "nome interno da fila no Arena": "Arena's internal queue name",
 
   // decks
-  "Seus decks": "Your decks", "clique em um deck para ver os detalhes": "click a deck to see its details",
+  "Seus decks": "Your decks", "Decks de construído": "Constructed decks", "Decks de draft": "Draft decks",
+  "draft e selado": "draft and sealed", "{n} deck": "{n} deck", "{n} decks": "{n} decks", "Nenhum deck no filtro atual": "No decks in the current filter", "clique em um deck para ver os detalhes": "click a deck to see its details",
   "% Play": "Play %", "% Draw": "Draw %", "Última partida": "Last match", "← Todos os decks": "← All decks",
   "última: {d}": "last: {d}", "{n} jogos": "{n} games", "Turnos por jogo": "Turns per game", "média": "average",
   "Contra cada combinação de cores": "Against each color combination", "Histórico de mudanças": "Change history",

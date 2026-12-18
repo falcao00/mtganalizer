@@ -541,7 +541,7 @@ function deckRows(ms) {
     const pw = gs.filter(g => g.on_play === true), dw = gs.filter(g => g.on_play === false);
     const r = x => x.length ? x.filter(g => g.result === "win").length / x.length : null;
     return { key: k, name: last.deckName, fmt: last.fmt, colors: last.myColors, n: s.n, w: s.w, l: s.l, wr: s.wr,
-      play: r(pw), draw: r(dw), last: last.date, matches: v };
+      play: r(pw), draw: r(dw), last: last.date, limited: last.limited, matches: v };
   });
 }
 
@@ -553,10 +553,13 @@ function renderDecks() {
   }
   $("#deck-list").hidden = false;
   $("#deck-detail").hidden = true;
-  table("#t-decks", [
+  const rows = deckRows(state.filtered);
+  const constructed = rows.filter(r => !r.limited), limited = rows.filter(r => r.limited);
+  const onRow = r => { state.deckSel = r.key; renderDecks(); $("main").scrollTop = 0; };
+  const cols = second => [
     { key: "name", label: "Deck", cls: "name", html: r => `<b>${esc(r.name)}</b>` },
     { key: "colors", label: "Cores", html: r => pips(r.colors) },
-    { key: "fmt", label: "Formato" },
+    second,
     { key: "n", label: "Partidas", num: true },
     { key: "w", label: "V", num: true },
     { key: "l", label: "D", num: true },
@@ -564,7 +567,16 @@ function renderDecks() {
     { key: "play", label: "% Play", num: true, html: r => pct(r.play) },
     { key: "draw", label: "% Draw", num: true, html: r => pct(r.draw) },
     { key: "last", label: "Última partida", num: true, html: r => fmtDateTime(r.last) },
-  ], deckRows(state.filtered), { sortKey: "n", onRow: r => { state.deckSel = r.key; renderDecks(); $("main").scrollTop = 0; } });
+  ];
+  // com um filtro que só tem um dos tipos, a outra seção some
+  $("#decks-constructed").hidden = !constructed.length && limited.length > 0;
+  $("#decks-limited").hidden = !limited.length;
+  $("#decks-constructed-hint").textContent = constructed.length ? tn(constructed.length, "{n} deck", "{n} decks") : "";
+  $("#decks-limited-hint").textContent = tn(limited.length, "{n} deck", "{n} decks");
+  table("#t-decks", cols({ key: "fmt", label: "Formato" }), constructed, { sortKey: "n", onRow });
+  if (!constructed.length) $("#t-decks").innerHTML = `<div class="empty" style="height:80px">${t("Nenhum deck no filtro atual")}</div>`;
+  table("#t-decks-limited", cols({ key: "event", label: "Evento", sort: r => `${r.limited.type} ${r.limited.set}`,
+    html: r => `${esc(r.limited.type)} <span class="muted">· ${esc(r.limited.set)}</span>` }), limited, { sortKey: "last", onRow });
 }
 
 /* Versões de um deck: uma nova versão começa quando a lista jogada muda de uma partida para a outra. */
@@ -1125,6 +1137,9 @@ const devApi = {
   async collection_info() { return (await fetch("dev-craft.json")).json().then(r => r.collection); },
   async read_collection() { return this.collection_info(); },
   async check_deck() { return (await fetch("dev-craft.json")).json(); },
+  _autostart: false,
+  async get_autostart() { return { supported: true, enabled: this._autostart }; },
+  async set_autostart(on) { this._autostart = !!on; return { ok: true, ...(await this.get_autostart()) }; },
 };
 
 /* ---------------------------------------------------------- pré-visualização */
@@ -1184,6 +1199,21 @@ function setupLang() {
   });
 }
 
+/* ------------------------------------------------- abrir junto com o Arena */
+async function setupAutostart() {
+  const row = $("#autostart-row"), box = $("#autostart");
+  const info = await state.api.get_autostart?.().catch(() => null);
+  if (!info?.supported) return;
+  box.checked = info.enabled;
+  row.hidden = false;
+  box.onchange = async () => {
+    const res = await state.api.set_autostart(box.checked);
+    box.checked = res.enabled;
+    if (!res.ok) status(t("Não foi possível alterar: {e}", { e: res.error }), true);
+    else status(res.enabled ? t("O MTGA Stats vai abrir junto com o MTG Arena") : t("O MTGA Stats não vai mais abrir junto com o MTG Arena"));
+  };
+}
+
 /* --------------------------------------------------------------------- init */
 async function init() {
   setupLang();
@@ -1203,6 +1233,7 @@ async function init() {
     status(res.ok ? tn(res.new, "{n} nova partida importada", "{n} novas partidas importadas") : t(res.error), !res.ok);
   };
   state.api = (await getApi()) || devApi;
+  setupAutostart();
   if (state.api === devApi) {
     setData(await devApi.get_data());
     render();

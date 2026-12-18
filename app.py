@@ -3,9 +3,14 @@ import os
 import sys
 import threading
 
+if "--watch" in sys.argv:   # vigia sem janela (abre o app junto com o Arena): não carrega a interface
+    from mtgastats import autostart
+    autostart.watch()
+    sys.exit()
+
 import webview
 
-from mtgastats import collection, craft, images
+from mtgastats import autostart, collection, craft, images
 from mtgastats.carddb import CardDB, find_card_db
 from mtgastats.parser import default_log_files
 from mtgastats.store import Store, data_dir
@@ -110,6 +115,17 @@ class Api:
             self._index = craft.CardIndex(CardDB(path))
         return self._index
 
+    # ------------------------------------------------- abrir junto com o Arena
+    def get_autostart(self):
+        return {"supported": autostart.SUPPORTED, "enabled": autostart.is_enabled()}
+
+    def set_autostart(self, on):
+        try:
+            autostart.set_enabled(bool(on))
+        except OSError as e:
+            return {"ok": False, "error": str(e), **self.get_autostart()}
+        return {"ok": True, **self.get_autostart()}
+
     def log_info(self):
         return {"files": default_log_files(), "db": self._store.path}
 
@@ -120,6 +136,13 @@ class Api:
 
 
 def main():
+    if autostart.SUPPORTED:
+        # avisa o vigia que a janela já está aberta e garante que ele rode se a opção estiver ligada
+        autostart.claim(autostart.WINDOW_MUTEX)
+        try:
+            autostart.ensure_watcher()
+        except OSError:
+            pass
     api = Api()
     webview.create_window("MTGA Stats", os.path.join(BASE, "web", "index.html"), js_api=api,
                           width=1360, height=880, min_size=(960, 640), background_color="#0d0d0d")

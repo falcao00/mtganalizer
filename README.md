@@ -118,13 +118,22 @@ Open the project folder in VS Code:
 The interface opens in Portuguese. Use the **EN-US** button in the bottom-left corner to switch to
 English; the choice is saved.
 
+### Open with MTG Arena
+
+Check **Open with MTG Arena** in the bottom-left corner and MTGA Stats opens by itself whenever you
+start Arena, whether through Steam, Epic or the Wizards launcher. To do this, the app registers a small
+background process that starts with Windows, has no window and only checks every 5 seconds whether
+`MTGA.exe` is running. If you close MTGA Stats while playing, it only opens again the next time you
+start Arena. Uncheck the option to turn it off; uninstalling also removes it.
+
 ### Don't lose matches
 
 **Arena wipes the log every time the game starts** and keeps only the current and previous sessions
 (`Player.log` and `Player-prev.log`). MTGA Stats copies matches into its own database, so:
 
-- open the app at least once every two play sessions, or
-- leave the app open while you play.
+- open the app at least once every two play sessions,
+- leave the app open while you play, or
+- turn on **Open with MTG Arena** (see above).
 
 Matches that have been imported are kept forever, even after Arena deletes the log.
 
@@ -146,7 +155,7 @@ The bar at the top filters **every** screen at once:
 |---|---|
 | **Overview** | Matches, win rate, games, current streak, results per day, win rate over time, Play × Draw, win rate by format and most-played decks (excluding draft/sealed decks) |
 | **Formats** | How much you play each format, wins and losses by format, summary by format and by event |
-| **Decks** | Table of all your decks. **Click a deck** to see its trend, its performance against each color combination, the **change history** (cards added and removed between matches, with the W–L of each version) and the **decklist** with card images by mana value |
+| **Decks** | Your decks in two sections: **Constructed decks** and **Draft decks** (draft and sealed, with the event type and set). **Click a deck** to see its trend, its performance against each color combination, the **change history** (cards added and removed between matches, with the W–L of each version) and the **decklist** with card images by mana value |
 | **Opponents** | Your win rate against each color combination (Azorius, Golgari…), most-faced colors and every opponent you've faced (wins, losses, draws, win rate and last match) |
 | **Matches** | Full history. **Click a match** to see each game's result and the cards seen on both sides |
 | **Limited** | Your drafts and sealed events: date, set (code, e.g. FRA), type (Quick, Premier, Traditional), deck colors and W–L record. **Click a draft** to see its matches |
@@ -228,6 +237,7 @@ mtgastats/parser.py     Player.log parsing: matches, games, decks, cards seen, r
 mtgastats/store.py      SQLite database with the history and incremental import
 mtgastats/carddb.py     reads Arena's card database (Portuguese names)
 mtgastats/collection.py reads the collection and wildcards from Arena's memory (Windows)
+mtgastats/autostart.py  "Open with MTG Arena": background watcher that starts the app with Arena
 mtgastats/craft.py      parses the pasted decklist and compares it with the collection
 web/                    interface: index.html, style.css, app.js, i18n.js (English translations)
 web/lib/                Chart.js 4.4.1 (charts, bundled to work offline)

@@ -53,4 +53,12 @@ Name: "{userdesktop}\MTGA Stats"; Filename: "{app}\MTGA Stats.exe"; Tasks: deskt
 [Run]
 Filename: "{app}\MTGA Stats.exe"; Description: "{cm:LaunchProgram,MTGA Stats}"; Flags: nowait postinstall skipifsilent
 
+[Registry]
+; opção "Abrir junto com o MTG Arena": o app grava esse valor; a desinstalação o apaga
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "MTGA Stats (MTG Arena)"; Flags: uninsdeletevalue dontcreatekey
+
+[UninstallRun]
+; encerra o vigia (MTGA Stats.exe --watch) para o exe poder ser apagado
+Filename: "{sys}\taskkill.exe"; Parameters: "/F /IM ""MTGA Stats.exe"""; Flags: runhidden; RunOnceId: "StopWatcher"
+
 ; O histórico (%APPDATA%\MTGAStats) não é apagado na desinstalação.

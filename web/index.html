@@ -28,6 +28,7 @@
       <div id="rank" class="rank"></div>
       <button id="btn-refresh" class="btn primary" data-i18n>Atualizar dados</button>
       <button id="btn-import" class="btn ghost" data-i18n>Importar log…</button>
+      <label class="check muted small" id="autostart-row" hidden title="Abre o MTGA Stats sozinho quando você abrir o MTG Arena" data-i18n-title><input type="checkbox" id="autostart"> <span data-i18n>Abrir junto com o MTG Arena</span></label>
       <span id="status" class="muted small"></span>
       <div class="row-between">
         <div class="seg lang" id="lang" role="group" aria-label="Idioma" data-i18n-aria-label>
@@ -85,7 +86,8 @@
 
     <section class="page" id="page-decks" hidden>
       <div id="deck-list">
-        <div class="card"><div class="card-h"><h3 data-i18n>Seus decks</h3><span class="muted small" data-i18n>clique em um deck para ver os detalhes</span></div><div class="table-wrap" id="t-decks"></div></div>
+        <div class="card" id="decks-constructed"><div class="card-h"><h3 data-i18n>Decks de construído</h3><span class="muted small" id="decks-constructed-hint"></span><span class="spacer"></span><span class="muted small" data-i18n>clique em um deck para ver os detalhes</span></div><div class="table-wrap" id="t-decks"></div></div>
+        <div class="card" id="decks-limited"><div class="card-h"><h3 data-i18n>Decks de draft</h3><span class="muted small" id="decks-limited-hint"></span><span class="spacer"></span><span class="muted small" data-i18n>draft e selado</span></div><div class="table-wrap" id="t-decks-limited"></div></div>
       </div>
       <div id="deck-detail" hidden></div>
     </section>
